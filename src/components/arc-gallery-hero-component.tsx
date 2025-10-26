@@ -138,18 +138,12 @@ export const ArcGalleryHero: React.FC<ArcGalleryHeroProps> = ({
             Teile besondere Augenblicke, finde gemeinsame Erinnerungen und bringe die Hausgemeinschaft näher zusammen.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#kontakt"
-              className="inline-flex items-center justify-center h-11 px-6 rounded-full btn-primary"
-            >
-              Jetzt mitmachen
-            </a>
-            <a
-              href="#features"
-              className="inline-flex items-center justify-center h-11 px-6 rounded-full btn-outline"
-            >
-              Unsere Werte
-            </a>
+            <span className="inline-flex items-center justify-center h-11 px-6 rounded-full btn-primary cursor-not-allowed opacity-70">
+              Demnächst
+            </span>
+            <span className="inline-flex items-center justify-center h-11 px-6 rounded-full btn-outline cursor-not-allowed opacity-70">
+              Bald!
+            </span>
           </div>
         </div>
       </div>

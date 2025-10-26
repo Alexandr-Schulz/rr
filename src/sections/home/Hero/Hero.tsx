@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative h-[100svh] supports-[height:100dvh]:h-[100dvh] pt-16 flex items-center overflow-hidden"
+      className="relative h-[100svh] supports-[height:100dvh]:h-[100dvh] pt-16 flex items-center overflow-visible lg:overflow-hidden"
     >
       {/* Iridescence Background with SSR CSS fallback */}
       <div className="absolute inset-0 z-0">
@@ -28,13 +28,13 @@ export default function Hero() {
       
       {/* Content */}
       <Container className="relative z-10 h-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch h-full gap-12 lg:gap-16">
-          <div className="mx-auto max-w-2xl lg:max-w-xl text-left translate-y-[30%]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 h-full gap-16 lg:gap-20 w-full py-36 sm:py-40 lg:py-0">
+          <div className="mx-auto max-w-2xl text-center flex flex-col justify-center lg:mx-0 lg:max-w-none lg:text-left lg:mt-16 pb-20 lg:pb-0">
             <HeroTitle />
             <HeroSubtitle />
             <HeroCta />
           </div>
-          <div className="lg:justify-self-end w-full relative h-full overflow-hidden">
+          <div className="lg:justify-self-end w-full relative h-full overflow-visible lg:overflow-hidden lg:pt-0">
             <CardSwap
               cardDistance={28}
               verticalDistance={42}

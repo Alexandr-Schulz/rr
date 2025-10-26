@@ -130,18 +130,28 @@ export default function CircularGallery() {
 
   return (
     // Main container inherits section background
-    <main className="font-sans bg-transparent text-foreground min-h-[85svh] sm:min-h-[90svh] flex items-center justify-center p-4 py-16 sm:py-24 md:py-28 lg:py-32">
+    <main className="font-sans bg-transparent text-foreground min-h-[85svh] sm:min-h-[90svh] flex flex-col items-center justify-center p-4 py-6 sm:py-8 md:py-10 lg:py-28 lg:pt-40">
+      {/* Title and subtitle - shown above on mobile/tablet, hidden on desktop */}
+      <div className="lg:hidden flex flex-col items-center justify-center z-10 pointer-events-none p-4 mb-32">
+        <h1 className="text-2xl md:text-4xl font-extrabold text-foreground text-center text-balance mb-3 leading-tight">
+          Werte, die uns leiten
+        </h1>
+        <p className="text-sm md:text-base text-muted-foreground uppercase tracking-widest font-medium max-w-[36rem] text-center leading-snug">
+          Fahren Sie mit der Maus über die Karten,
+          um mehr zu erfahren
+        </p>
+      </div>
+
       <div
         ref={galleryRef}
         className="relative w-full max-w-[420px] sm:max-w-[660px] md:max-w-[880px] aspect-square flex items-center justify-center overflow-visible pt-6 sm:pt-8"
       >
-        {/* Central text */
-        }
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none p-4">
-          <h1 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-foreground text-center text-balance mb-3 leading-tight">
+        {/* Title and subtitle - centered inside circle on desktop only */}
+        <div className="hidden lg:flex flex-col items-center justify-center absolute inset-0 z-10 pointer-events-none p-4">
+          <h1 className="text-4xl lg:text-5xl font-extrabold text-foreground text-center text-balance mb-3 leading-tight">
             Werte, die uns leiten
           </h1>
-          <p className="text-sm md:text-base text-muted-foreground uppercase tracking-widest font-medium max-w-[36rem] text-center leading-snug">
+          <p className="text-base text-muted-foreground uppercase tracking-widest font-medium max-w-[36rem] text-center leading-snug">
             Fahren Sie mit der Maus über die Karten,
             um mehr zu erfahren
           </p>

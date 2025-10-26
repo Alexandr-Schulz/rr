@@ -24,8 +24,8 @@ const features: FeatureItem[] = [
     imageUrl: "/svc-dashboard.jpg",
     bgColor: "bg-yellow-200 dark:bg-yellow-800",
     textColor: "text-gray-700 dark:text-gray-200",
-    ctaLabel: "Jetzt starten",
-    ctaHref: "#dashboard",
+    ctaLabel: "Bald verfügbar",
+    ctaHref: "#",
     ctaIcon: LayoutDashboard,
   },
   {
@@ -35,8 +35,8 @@ const features: FeatureItem[] = [
     imageUrl: "/svc-sos.jpg",
     bgColor: "bg-amber-200 dark:bg-amber-800",
     textColor: "text-gray-700 dark:text-gray-200",
-    ctaLabel: "Jetzt starten",
-    ctaHref: "#sos",
+    ctaLabel: "Coming Soon",
+    ctaHref: "#",
     ctaIcon: Siren,
   },
   {
@@ -46,8 +46,8 @@ const features: FeatureItem[] = [
     imageUrl: "/svc-moderation.jpg",
     bgColor: "bg-orange-200 dark:bg-orange-800",
     textColor: "text-gray-700 dark:text-gray-200",
-    ctaLabel: "Jetzt starten",
-    ctaHref: "#moderation",
+    ctaLabel: "In Kürze",
+    ctaHref: "#",
     ctaIcon: ClipboardList,
   },
   {
@@ -57,8 +57,8 @@ const features: FeatureItem[] = [
     imageUrl: "/svc-events.jpg",
     bgColor: "bg-yellow-300 dark:bg-yellow-900",
     textColor: "text-gray-800 dark:text-gray-100",
-    ctaLabel: "Jetzt starten",
-    ctaHref: "#events",
+    ctaLabel: "Mehr bald",
+    ctaHref: "#",
     ctaIcon: CalendarDays,
   },
   {
@@ -68,8 +68,8 @@ const features: FeatureItem[] = [
     imageUrl: "/svc-skills.jpg",
     bgColor: "bg-amber-100 dark:bg-amber-900/60",
     textColor: "text-gray-800 dark:text-gray-100",
-    ctaLabel: "Jetzt starten",
-    ctaHref: "#skills",
+    ctaLabel: "Wächst",
+    ctaHref: "#",
     ctaIcon: Sparkles,
   },
   {
@@ -79,8 +79,8 @@ const features: FeatureItem[] = [
     imageUrl: "/svc-market.jpg",
     bgColor: "bg-yellow-100 dark:bg-yellow-900/60",
     textColor: "text-gray-800 dark:text-gray-100",
-    ctaLabel: "Jetzt starten",
-    ctaHref: "#market",
+    ctaLabel: "Folgt",
+    ctaHref: "#",
     ctaIcon: ShoppingBasket,
   },
 ];
@@ -156,7 +156,7 @@ export default function StickyScrollCards() {
                   </h3>
                   <p className={`${feature.textColor} text-sm md:text-base`}>{feature.description}</p>
                   <div className="mt-4">
-                    <StarBorder as="a" href={feature.ctaHref} size="md" variant="solid" glow contentClassName="h-10 px-5 flex items-center gap-2">
+                    <StarBorder size="md" variant="solid" glow contentClassName="h-10 px-5 flex items-center gap-2 cursor-not-allowed opacity-70">
                       {feature.ctaIcon ? (
                         <feature.ctaIcon className="h-4 w-4" />
                       ) : null}

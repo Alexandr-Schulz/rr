@@ -123,23 +123,23 @@
 }
 
 .dark {
-  --background: oklch(0.18 0.06 302);
-  --foreground: oklch(0.985 0.02 280);
-  --card: oklch(0.22 0.05 302);
+  --background: oklch(0.28 0.04 302);
+  --foreground: oklch(0.96 0.02 280);
+  --card: oklch(0.32 0.04 302);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: oklch(0.72 0.21 300);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.26 0.04 302);
+  --secondary: oklch(0.38 0.04 302);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.24 0.03 302);
+  --muted: oklch(0.35 0.03 302);
   --muted-foreground: oklch(0.82 0.06 305);
-  --accent: oklch(0.30 0.07 310);
+  --accent: oklch(0.40 0.05 310);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.56 0.20 13);
-  --border: oklch(0.36 0.04 302);
-  --input: oklch(0.36 0.04 302);
+  --border: oklch(0.44 0.04 302);
+  --input: oklch(0.44 0.04 302);
   --ring: oklch(0.62 0.22 300);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -204,8 +204,8 @@
   }
   .dark .bg-surface {
     background:
-      radial-gradient(1000px 700px at 85% -15%, oklch(0.28 0.12 305 / 0.35) 0%, transparent 55%),
-      linear-gradient(180deg, oklch(0.18 0.06 302) 0%, oklch(0.16 0.05 302) 100%);
+      radial-gradient(1000px 700px at 85% -15%, oklch(0.36 0.12 305 / 0.25) 0%, transparent 55%),
+      linear-gradient(180deg, oklch(0.28 0.06 302) 0%, oklch(0.26 0.05 302) 100%);
   }
 
   /* Buttons */

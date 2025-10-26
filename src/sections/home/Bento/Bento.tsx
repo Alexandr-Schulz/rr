@@ -18,7 +18,7 @@ export default function Bento() {
             Icon={Brain}
             description="Personalized guidance for coding and academics with domain experts."
             href="#"
-            cta="Learn more"
+              cta="Demnächst"
           />
           <BentoCard
             id="ship-faster"
@@ -28,7 +28,7 @@ export default function Bento() {
             Icon={Rocket}
             description="Boost your productivity with modern tooling and workflows."
             href="#"
-            cta="Get started"
+            cta="Folgt"
           />
           {/* Row 2 */}
           <BentoCard
@@ -39,7 +39,7 @@ export default function Bento() {
             Icon={Code2}
             description="Build confidently with TypeScript and strict mode enabled."
             href="#"
-            cta="Explore"
+            cta="Wird geladen"
           />
           <BentoCard
             id="security"
@@ -49,7 +49,7 @@ export default function Bento() {
             Icon={ShieldCheck}
             description="Secure by design with best-in-class practices and controls."
             href="#"
-            cta="Security"
+            cta="Coming Soon"
           />
           <BentoCard
             id="polished-ux"
@@ -59,7 +59,7 @@ export default function Bento() {
             Icon={Sparkles}
             description="Delightful interactions and motion out of the box."
             href="#"
-            cta="UX"
+            cta="Mehr bald"
           />
           {/* Row 3 */}
           <BentoCard
@@ -70,7 +70,7 @@ export default function Bento() {
             Icon={Workflow}
             description="Connect the dots across tools and teams with powerful pipelines."
             href="#"
-            cta="Automate"
+            cta="Neu"
           />
         </BentoGrid>
       </Container>

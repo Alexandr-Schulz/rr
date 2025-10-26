@@ -50,9 +50,9 @@ const AccordionItem = ({ item, isActive, onMouseEnter }: AccordionItemProps) => 
   return (
     <div
       className={`
-        relative h-[450px] rounded-2xl overflow-hidden cursor-pointer
+        relative h-[480px] rounded-2xl overflow-hidden cursor-pointer
         transition-all duration-700 ease-in-out
-        ${isActive ? "w-[400px]" : "w-[60px]"}
+        ${isActive ? "w-[520px]" : "w-[60px]"}
       `}
       onMouseEnter={onMouseEnter}
     >
@@ -60,27 +60,28 @@ const AccordionItem = ({ item, isActive, onMouseEnter }: AccordionItemProps) => 
         src={src}
         alt={item.title}
         fill
-        sizes="(max-width: 768px) 100vw, 400px"
+        sizes="(max-width: 768px) 100vw, 520px"
         className="absolute inset-0 object-cover z-0"
         unoptimized
         onError={() => setSrc("/event-1.jpg")}
         priority={isActive}
       />
       <div className="absolute inset-0 bg-black/35 z-10" />
-      <span
-        className={`
-          absolute text-white text-lg font-semibold
-          transition-all duration-300 ease-in-out
-          ${
-            isActive
-              ? "bottom-6 left-1/2 -translate-x-1/2"
-              : "top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 text-center"
-          }
-        `}
-        style={{ writingMode: isActive ? ("horizontal-tb" as any) : ("vertical-rl" as any), textOrientation: "mixed" as any, zIndex: 20 as any }}
-      >
-        {item.title}
-      </span>
+      
+      {/* Dark overlay gradient at bottom for text - only on active */}
+      {isActive && (
+        <>
+          {/* Gradient overlay at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black/85 via-black/60 to-transparent z-15" />
+          
+          {/* Text at bottom */}
+          <div className="absolute bottom-0 left-0 right-0 z-20 py-5 md:py-6 px-8 box-border overflow-hidden flex items-center justify-center">
+            <div className="text-white text-xs md:text-sm font-semibold leading-snug text-center whitespace-normal w-full box-border">
+              {item.title}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
@@ -95,23 +96,20 @@ export default function InteractiveImageAccordion() {
   return (
     <section id="interactive-accordion" className="bg-surface font-sans">
       <Container className="py-12 md:py-24">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-          <div className="w-full md:w-1/2 text-center md:text-left">
-            <h2 className="text-4xl md:text-6xl font-extrabold text-foreground leading-tight tracking-tighter">
-              Inklusion konkret
-            </h2>
-            <p className="mt-6 text-lg text-muted-foreground max-w-xl mx-auto md:mx-0">
-              Barrierefreiheit und Zugänglichkeit in jeder Funktion – verständlich, zugänglich und nutzbar für alle.
-            </p>
-            <div className="mt-8">
-              <StarBorder as="a" href="#kontakt" size="md" glow contentClassName="h-11 px-6 flex items-center justify-center">
-                Jetzt informieren
-              </StarBorder>
-            </div>
-          </div>
+        {/* Title and Subtitle - visible on all screens above cards */}
+        <div className="text-center mb-16 md:mb-20 lg:mb-24">
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-foreground leading-tight tracking-tighter mb-6">
+            Inklusion konkret
+          </h2>
+          <p className="text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto px-6">
+            Barrierefreiheit und Zugänglichkeit in jeder Funktion – verständlich, zugänglich und nutzbar für alle.
+          </p>
+        </div>
 
-          <div className="w-full md:w-1/2">
-            <div className="flex flex-row items-center justify-center gap-4 overflow-x-auto p-4">
+        {/* Cards Section */}
+        <div className="flex justify-center">
+          <div className="w-full max-w-7xl">
+            <div className="flex flex-row items-center justify-center gap-2 md:gap-4 overflow-x-auto p-4 scrollbar-hide">
               {accordionItems.map((item, index) => (
                 <AccordionItem
                   key={item.id}
@@ -120,6 +118,11 @@ export default function InteractiveImageAccordion() {
                   onMouseEnter={() => handleItemHover(index)}
                 />
               ))}
+            </div>
+            <div className="mt-8 text-center">
+              <StarBorder size="md" glow contentClassName="h-11 px-6 flex items-center justify-center cursor-not-allowed opacity-70">
+                Update folgt
+              </StarBorder>
             </div>
           </div>
         </div>

@@ -46,22 +46,7 @@ export function Features({
     }
   }, [progress]);
 
-  useEffect(() => {
-    const activeFeatureElement = featureRefs.current[currentFeature];
-    const container = containerRef.current;
-
-    if (activeFeatureElement && container) {
-      const containerRect = container.getBoundingClientRect();
-      const elementRect = activeFeatureElement.getBoundingClientRect();
-
-      container.scrollTo({
-        left:
-          activeFeatureElement.offsetLeft -
-          (containerRect.width - elementRect.width) / 2,
-        behavior: "smooth",
-      });
-    }
-  }, [currentFeature]);
+  // Removed scroll effect since we're using vertical layout on mobile
 
   const handleFeatureClick = (index: number) => {
     setCurrentFeature(index);
@@ -86,7 +71,7 @@ export function Features({
           {/* Left Side - Features with Progress Lines */}
           <div
             ref={containerRef}
-            className="lg:space-y-4 md:space-x-4 lg:space-x-0 overflow-x-auto overflow-hidden no-scrollbar lg:overflow-visible flex lg:flex lg:flex-col flex-row order-1 pb-2 scroll-smooth"
+            className="space-y-2 overflow-visible flex flex-col order-1 w-full lg:w-auto"
           >
             {features.map((feature, index) => {
               const Icon = feature.icon;
@@ -102,35 +87,38 @@ export function Features({
                   onClick={() => handleFeatureClick(index)}
                 >
                   {/* Feature Content */}
-                  <div
+                  <motion.div
                     className={`
-                    flex lg:flex-row flex-col items-start space-x-3 p-2.5 md:p-3 max-w-sm md:max-w-md lg:max-w-2xl transition-all duration-300
+                    flex flex-col lg:flex-row items-start space-y-2 lg:space-y-0 lg:space-x-3 p-4 transition-all duration-300 w-full max-w-2xl
                     ${
                       isActive
                         ? " bg-white dark:bg-black/80 md:shadow-xl dark:drop-shadow-lg  rounded-lg md:border dark:border-none border-gray-200 "
                         : " "
                     }
                   `}
+                    animate={{
+                      minHeight: isActive ? "auto" : "auto",
+                    }}
                   >
-                    {/* Icon */}
-                    <div
-                      className={`
-                      p-2.5 hidden md:block rounded-full transition-all duration-300
-                      ${
-                        isActive
-                          ? `bg-sky-500 text-white`
-                          : `bg-sky-500/10 dark:bg-black/80 text-sky-500`
-                      }
-                    `}
-                    >
-                      <Icon size={24} />
-                    </div>
+                    <div className="flex items-center lg:items-start space-x-3 w-full lg:w-auto">
+                      {/* Icon */}
+                      <div
+                        className={`
+                        p-2.5 rounded-full transition-all duration-300 flex-shrink-0
+                        ${
+                          isActive
+                            ? `bg-sky-500 text-white`
+                            : `bg-sky-500/10 dark:bg-black/80 text-sky-500`
+                        }
+                      `}
+                      >
+                        <Icon size={24} />
+                      </div>
 
-                    {/* Content */}
-                    <div className="flex-1">
+                      {/* Title - Always visible */}
                       <h3
                         className={`
-                        text-base md:text-lg md:mt-2 lg:mt-0 font-semibold mb-1 transition-colors duration-300
+                        text-base md:text-lg font-semibold transition-colors duration-300
                         ${
                           isActive
                             ? "text-gray-900 dark:text-white"
@@ -140,16 +128,21 @@ export function Features({
                       >
                         {feature.title}
                       </h3>
-                      <p
-                        className={`
-                        transition-colors duration-300 text-sm leading-relaxed
-                        ${
-                          isActive
-                            ? "text-gray-600 dark:text-white/60"
-                            : "text-gray-500 dark:text-white/40"
-                        }
-                      `}
-                      >
+                    </div>
+
+                    {/* Content - Collapsible on mobile */}
+                    <motion.div
+                      className="w-full lg:flex-1"
+                      initial={false}
+                      animate={{
+                        height: isActive ? "auto" : 0,
+                        opacity: isActive ? 1 : 0,
+                        marginTop: isActive ? "0.5rem" : 0,
+                      }}
+                      transition={{ duration: 0.3 }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <p className="text-sm leading-relaxed text-gray-600 dark:text-white/60">
                         {feature.description}
                       </p>
                       <div className="mt-2 bg-white dark:bg-black/80 rounded-sm h-1 overflow-hidden">
@@ -162,15 +155,15 @@ export function Features({
                           />
                         )}
                       </div>
-                    </div>
-                  </div>
+                    </motion.div>
+                  </motion.div>
                 </div>
               );
             })}
           </div>
 
           {/* Right Side - Image Display */}
-          <div className="relative order-1 w-full lg:order-2">
+          <div className="relative order-2 w-full lg:order-1">
             <motion.div
               key={currentFeature}
               initial={{ opacity: 0, y: 50 }}

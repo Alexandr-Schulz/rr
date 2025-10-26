@@ -20,8 +20,8 @@ const DEFAULT_EVENTS: EventItem[] = [
     imageUrl: "/event-1.jpg",
     title: "Nachbarschafts‑Lauf",
     flag: "🇩🇪",
-    stats: "12 Okt · 5k Teilnehmende",
-    href: "/events/nachbarschaft-lauf",
+    stats: "In Arbeit",
+    href: "#",
     themeColor: "230 65% 45%",
   },
   {
@@ -29,8 +29,8 @@ const DEFAULT_EVENTS: EventItem[] = [
     imageUrl: "/event-2.jpg",
     title: "Offener Kunstmarkt",
     flag: "🇩🇪",
-    stats: "22 Nov · 250 Aussteller",
-    href: "/events/kunstmarkt",
+    stats: "Demnächst",
+    href: "#",
     themeColor: "320 70% 42%",
   },
   {
@@ -38,8 +38,8 @@ const DEFAULT_EVENTS: EventItem[] = [
     imageUrl: "/event-3.jpg",
     title: "Sommer‑Musikfest",
     flag: "🇩🇪",
-    stats: "5 Dez · Live‑Musik",
-    href: "/events/musikfest",
+    stats: "Coming Soon",
+    href: "#",
     themeColor: "180 60% 40%",
   },
   {
@@ -47,8 +47,8 @@ const DEFAULT_EVENTS: EventItem[] = [
     imageUrl: "/event-4.jpg",
     title: "Tech‑Tag",
     flag: "🇩🇪",
-    stats: "15 Jan · 120 Sprecher",
-    href: "/events/tech-tag",
+    stats: "In Kürze",
+    href: "#",
     themeColor: "260 60% 45%",
   },
 ];

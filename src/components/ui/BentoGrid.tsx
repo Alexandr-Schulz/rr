@@ -111,13 +111,12 @@ const BentoCard = ({
           "pointer-events-none absolute bottom-0 flex w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100",
         )}
       >
-        <a
-          href={href}
-          className="pointer-events-auto inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium text-neutral-700 hover:opacity-90 dark:text-neutral-300"
+        <span
+          className="pointer-events-auto inline-flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium text-neutral-700 opacity-70 cursor-not-allowed dark:text-neutral-300"
         >
           {cta}
           <ArrowRight className="ml-2 h-4 w-4" />
-        </a>
+        </span>
       </div>
       <div className="pointer-events-none absolute inset-0 transform-gpu transition-all duration-300 group-hover:bg-black/[.03] group-hover:dark:bg-neutral-800/10" />
     </div>

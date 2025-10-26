@@ -62,8 +62,8 @@ export default function Features() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-sky-100 to-blue-50 dark:from-sky-900/20 dark:to-blue-900/10" />}
               Icon={Users}
               description="Jede Stimme zählt – unabhängig von Alter, Sprache oder Mobilität."
-              href="#features"
-              cta="Mehr erfahren"
+              href="#"
+              cta="Bald!"
             />
             <BentoCard
               id="solidaritaet"
@@ -73,8 +73,8 @@ export default function Features() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-violet-100 to-fuchsia-50 dark:from-violet-900/20 dark:to-fuchsia-900/10" />}
               Icon={HeartHandshake}
               description="Gegenseitige Unterstützung als Gemeinschaftsprinzip."
-              href="#features"
-              cta="Mitmachen"
+              href="#"
+              cta="Bald verfügbar"
             />
             <BentoCard
               id="nachhaltigkeit"
@@ -84,8 +84,8 @@ export default function Features() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-emerald-100 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/10" />}
               Icon={Leaf}
               description="Teilen vor Besitzen, Wege kurz halten, Abfall vermeiden."
-              href="#features"
-              cta="Wie es funktioniert"
+              href="#"
+              cta="In Kürze"
             />
           </BentoGridRow>
           {/* Row 2 (no cross-row jumping) */}
@@ -98,8 +98,8 @@ export default function Features() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-stone-50 dark:from-slate-900/30 dark:to-stone-900/10" />}
               Icon={ShieldCheck}
               description="Klare Regeln und verlässliche Prozesse schaffen Vertrauen."
-              href="#features"
-              cta="Regeln"
+              href="#"
+              cta="Neu"
             />
             <BentoCard
               id="ux"
@@ -109,8 +109,8 @@ export default function Features() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/10" />}
               Icon={Sparkles}
               description="Übersichtliche UX für jede Altersgruppe."
-              href="#features"
-              cta="Design"
+              href="#"
+              cta="Wächst"
             />
             <BentoCard
               id="flow"
@@ -120,8 +120,8 @@ export default function Features() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-amber-100 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/10" />}
               Icon={Workflow}
               description="Koordination von Hilfe, Tausch und Veranstaltungen im Haus."
-              href="#features"
-              cta="Mehr"
+              href="#"
+              cta="Folgt"
             />
           </BentoGridRow>
         </BentoGrid>

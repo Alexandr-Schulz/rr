@@ -250,10 +250,10 @@ const CardSwap: React.FC<CardSwapProps> = ({
   return (
     <div
       ref={container}
-      className="absolute top-1/2 left-1/2 -translate-y-[80%] -translate-x-1/2 max-[768px]:-translate-x-[51%] max-[640px]:-translate-x-[52%] max-[520px]:-translate-x-[54%] max-[460px]:-translate-x-[56%] max-[420px]:-translate-x-[57%] max-[380px]:-translate-x-[57.5%] max-[360px]:-translate-x-[58%] origin-center perspective-[900px] overflow-visible scale-95 max-[360px]:scale-[0.9] sm:scale-95 md:scale-100 lg:top-auto lg:left-auto lg:bottom-0 lg:right-0 lg:transform lg:-translate-x-[18%] lg:-translate-y-[64%] lg:origin-bottom-right lg:scale-100"
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 lg:-translate-x-[18%] lg:-translate-y-[64%] origin-center perspective-[900px] overflow-visible hidden lg:block lg:top-auto lg:left-auto lg:bottom-0 lg:right-0 lg:transform lg:origin-bottom-right lg:scale-100"
       style={{ width: responsiveWidth, height: responsiveHeight }}
     >
-      <div className="w-full h-full -translate-y-[30%]">
+      <div className="w-full h-full">
         {rendered}
       </div>
     </div>
